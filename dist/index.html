@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><meta name="theme-color" content="#f3f5fa" /><title>
+    SilentPay · Cash withdrawal
+  </title>
+  <link rel="manifest" href="app.webmanifest" />
+  <link rel="icon" href="icon.svg" /><link
+    rel="apple-touch-icon"
+    href="192.png"
+  /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f3f5fa;
+      color: #101931;
+      font:
+        16px Arial,
+        sans-serif;
+      --blue: #224ee6;
+      --soft: #eef2ff;
+    }
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      cursor: pointer;
+      background: transparent;
+      min-height: 46px;
+      font-weight: 600;
+      border-radius: 14px;
+      touch-action: manipulation;
+    }
+    button:hover {
+      background: #e7ebfa;
+    }
+    button:active {
+      transform: scale(0.965);
+    }
+    :focus-visible {
+      outline: 3px solid #ee8200;
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    svg {
+      width: 22px;
+      height: 22px;
+      flex: none;
+    }
+    header,
+    nav,
+    .line,
+    .row,
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      max-width: 1150px;
+      margin: auto;
+      padding: 24px 36px;
+    }
+    .logo {
+      font-weight: 750;
+      letter-spacing: -1.25px;
+      font-size: 25px;
+      gap: 8px;
+    }
+    .logo svg {
+      width: 37px;
+      height: 37px;
+    }
+    .tool {
+      background: white;
+      border: 1px solid #dae0eb;
+      border-radius: 30px;
+      padding: 0 16px;
+      font-size: 14px;
+    }
+    .tool:last-child {
+      width: 46px;
+      padding: 0;
+    }
+    main {
+      width: min(940px, 94%);
+      margin: clamp(12px, 5vh, 76px) auto 36px;
+      display: grid;
+      grid-template-columns: 43% 57%;
+      background: white;
+      box-shadow: 0 14px 50px #1626510b;
+      border: 1px solid #e1e5ef;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+    aside {
+      position: relative;
+      background: #dfe8ff;
+      padding: 48px 38px 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(43px, 4.5vw, 60px);
+      letter-spacing: -0.065em;
+      line-height: 1.01;
+      margin: 23px 0 18px;
+    }
+    p {
+      line-height: 1.5;
+      color: #475571;
+    }
+    aside p {
+      font-size: 18px;
+      max-width: 280px;
+    }
+    .label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2144b4;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .art {
+      width: calc(100% + 76px);
+      height: auto;
+      margin: auto -38px 0;
+      display: block;
+    }
+    .panel {
+      padding: 39px 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 19px;
+      min-width: 0;
+      min-height: 590px;
+    }
+    .amount {
+      font-weight: bold;
+      font-size: clamp(38px, 5vw, 65px);
+      letter-spacing: -0.065em;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+    .amount.small {
+      font-size: clamp(30px, 4vw, 44px);
+    }
+    .hint {
+      font-size: 16px;
+      color: #515e78;
+      font-weight: 500;
+    }
+    .amount .zero {
+      color: #8591ae;
+    }
+    .presets,
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .presets button {
+      color: #1e46cd;
+      background: var(--soft);
+      border-radius: 30px;
+      font-size: 15px;
+      min-height: 44px;
+    }
+    .keys button {
+      background: #f5f6fa;
+      font-size: 26px;
+      font-weight: 500;
+      min-height: 59px;
+    }
+    .keys button:hover,
+    .presets button:hover {
+      background: #dce5ff;
+    }
+    .keys .clear {
+      font-size: 16px;
+    }
+    .primary,
+    .secondary {
+      width: 100%;
+      min-height: 58px;
+      background: var(--blue);
+      color: white;
+      font-size: 17px;
+      border-radius: 17px;
+    }
+    .primary:hover {
+      background: #1239c3;
+    }
+    .secondary {
+      background: var(--soft);
+      color: #193fb9;
+    }
+    .row > * {
+      flex: 1;
+    }
+    .line {
+      padding: 15px 0;
+      border-bottom: 1px solid #dfe4ef;
+      text-align: left;
+    }
+    .line b {
+      font-size: 21px;
+    }
+    h2 {
+      font-size: 32px;
+      letter-spacing: -1.3px;
+    }
+    .role {
+      color: #2449c8;
+      font-weight: bold;
+    }
+    .message {
+      font-size: 32px;
+      letter-spacing: -1px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+    .text {
+      color: #334b7f;
+    }
+    .flip {
+      transform: rotate(180deg);
+    }
+    #shell {
+      min-height: 100dvh;
+      display: flow-root;
+    }
+    dialog {
+      border: 0;
+      padding: 26px;
+      border-radius: 24px;
+      width: min(440px, 94vw);
+      color: inherit;
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #10193166;
+    }
+    dialog > * + * {
+      margin-top: 16px;
+    }
+    textarea {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #8795b4;
+      width: 100%;
+      resize: vertical;
+    }
+    .error {
+      color: #ae291a;
+    }
+    .focus main {
+      display: block;
+      max-width: 540px;
+    }
+    .focus aside {
+      display: none;
+    }
+    .focus .panel {
+      min-height: 0;
+    }
+    .note {
+      font-size: 14px;
+    }
+    .pick {
+      width: 100%;
+      background: #f1f4fb;
+      padding: 12px;
+    }
+    .pick + .pick {
+      margin-top: 8px;
+    }
+    @media (max-width: 800px) {
+      .panel {
+        padding: 30px;
+      }
+      aside {
+        padding: 32px 24px 0;
+      }
+      .art {
+        margin: auto -24px 0;
+        width: calc(100% + 48px);
+      }
+    }
+    @media (max-width: 680px) {
+      body {
+        background: white;
+      }
+      header {
+        padding: 14px 18px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      .logo svg {
+        width: 31px;
+      }
+      .tool {
+        padding: 0 12px;
+      }
+      nav {
+        gap: 7px;
+      }
+      main {
+        display: block;
+        margin: 0 auto;
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      aside {
+        margin: 0 16px;
+        padding: 20px;
+        border-radius: 21px;
+        min-height: 115px;
+        justify-content: center;
+      }
+      .art {
+        position: absolute;
+        width: 150px;
+        right: 0;
+        bottom: -3px;
+        margin: 0;
+      }
+      aside p {
+        display: none;
+      }
+      h1 {
+        font-size: 29px;
+        letter-spacing: -1.4px;
+        margin: 5px 0 0;
+        max-width: 55%;
+      }
+      .label {
+        font-size: 13px;
+      }
+      .label svg {
+        width: 17px;
+        height: 17px;
+      }
+      .panel {
+        padding: 22px 20px;
+        min-height: 0;
+        gap: clamp(12px, 2vh, 20px);
+      }
+      .amount {
+        font-size: 50px;
+      }
+      .keys button {
+        min-height: clamp(48px, 7.1dvh, 68px);
+      }
+      .keys {
+        gap: 8px;
+      }
+      .presets {
+        gap: 6px;
+      }
+      .presets button {
+        font-size: 14px;
+      }
+      .focus .panel {
+        padding-top: 28px;
+      }
+      .focus .keys button {
+        min-height: 54px;
+      }
+      .message {
+        font-size: 27px;
+      }
+      .focus .panel {
+        gap: 15px;
+      }
+      .row {
+        gap: 7px;
+      }
+      .row button {
+        font-size: 15px;
+      }
+    }
+    @media (max-height: 730px) and (max-width: 680px) {
+      aside {
+        min-height: 80px;
+        padding: 12px 18px;
+      }
+      .art {
+        width: 116px;
+      }
+      h1 {
+        font-size: 24px;
+        max-width: 65%;
+      }
+      .panel {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .amount {
+        font-size: 42px;
+      }
+      header {
+        padding: 8px 16px;
+      }
+      .keys button {
+        min-height: 46px;
+      }
+      .primary {
+        min-height: 51px;
+      }
+    }
+
+    .line b {
+      white-space: nowrap;
+    }
+    .line {
+      gap: 6px;
+    }
+    .role {
+      font-size: 17px;
+    }
+    .panel h2 {
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 360px) {
+      .line b {
+        font-size: 17px;
+      }
+      .line {
+        font-size: 14px;
+      }
+      .art {
+        width: 114px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      .amount.small {
+        font-size: 32px;
+      }
+      .panel h2 {
+        font-size: 25px;
+      }
+    }
+    @media (max-width: 680px) {
+      .focus .panel:has(.keys) {
+        gap: 10px;
+        padding: 10px 16px;
+      }
+      .focus .panel:has(.keys) h2 {
+        font-size: 24px;
+      }
+      .focus .keys button {
+        min-height: clamp(44px, 6.4dvh, 58px);
+      }
+      .focus .panel:has(.keys) .amount {
+        font-size: 39px;
+      }
+      .focus .panel:has(.keys) .amount.small {
+        font-size: 31px;
+      }
+      .focus .panel:has(.keys) .primary {
+        min-height: 48px;
+      }
+    }
+    #details {
+      white-space: pre-line;
+      line-height: 1.65;
+      background: #f2f5ff;
+      padding: 14px;
+      border-radius: 15px;
+      overflow-wrap: anywhere;
+    }
+    #voice:empty {
+      display: none;
+    }
+    #voice {
+      display: block;
+      color: #425170;
+    }
+    .pick {
+      justify-content: space-between;
+      text-align: left;
+      padding: 14px;
+    }
+    dialog .message {
+      font-size: clamp(23px, 6vw, 31px);
+      line-height: 1.18;
+    }
+    [data-act="trouble"] {
+      color: #2044bb;
+    }
+    @media (max-height: 760px) and (max-width: 680px) {
+      [data-act="trouble"] {
+        margin-top: -7px;
+      }
+    }
+  </style>
+  <div id="shell">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="13" fill="#224ee6" />
+          <path
+            d="M9 22V17Q9 10 16 10H29L23 16H15ZM31 18V23Q31 30 24 30H11L17 24H25Z"
+            fill="white"
+          /></svg
+        >SilentPay
+      </div>
+      <nav id="tools"></nav>
+    </header>
+    <main>
+      <aside>
+        <div class="label">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M5 12h1m12 0h1" /></svg
+          >Customer
+        </div>
+        <h1>Cash withdrawal</h1>
+        <p>Enter how much cash you need, then show the agent your screen.</p>
+        <svg class="art" viewBox="0 0 400 310" aria-hidden="true">
+          <defs>
+            <pattern id="d" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#203887" />
+            </pattern>
+            <g
+              id="bill"
+              stroke="#101931"
+              stroke-width="3.5"
+              stroke-linejoin="round"
+            >
+              <rect width="229" height="114" rx="9" fill="currentColor" />
+              <path
+                d="M32 12H197Q197 31 216 31V83Q197 83 197 102H32Q32 83 13 83V31Q32 31 32 12Z"
+                fill="none"
+              />
+              <circle cx="114" cy="57" r="36" fill="#fffef5" />
+              <path
+                d="M100 78V36L128 78V36M92 51H136M92 63H136"
+                stroke-width="5"
+                fill="none"
+              />
+              <circle cx="45" cy="57" r="7" fill="#101931" />
+              <circle cx="183" cy="57" r="7" fill="#101931" />
+            </g>
+          </defs>
+          <g fill="#224ee6">
+            <path
+              d="M56 68Q58 92 80 94Q58 96 56 120Q54 96 32 94Q54 92 56 68M321 147Q323 176 348 178Q323 180 321 209Q319 180 294 178Q319 176 321 147M348 113Q349 124 360 125Q349 126 348 137Q347 126 336 125Q347 124 348 113"
+            />
+          </g>
+          <g
+            stroke="#101931"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path
+              d="M98 300L116 185Q109 144 130 106L161 70Q179 62 179 87L166 138L247 170L248 212Q242 257 193 271L177 319"
+              fill="#ffb67d"
+            />
+            <use
+              href="#bill"
+              color="#416cff"
+              transform="translate(80 149) rotate(-39)"
+            />
+            <use
+              href="#bill"
+              color="#fffdf6"
+              transform="translate(80 124) rotate(-22)"
+            />
+            <use
+              href="#bill"
+              color="#a0e9bd"
+              transform="translate(79 97) rotate(-5)"
+            />
+            <path
+              fill="#ffb67d"
+              d="M98 275L105 228Q85 193 108 173L168 125Q189 111 191 134Q193 148 160 181Q189 223 153 250"
+            />
+            <path
+              d="M164 131Q171 141 182 143M164 192Q171 203 170 216"
+              stroke-width="2"
+              fill="none"
+            />
+            <path
+              fill="#ffb67d"
+              d="M238 231Q224 245 213 232Q205 222 215 207L231 187Q246 170 257 184Q265 195 251 210Z M263 207Q250 226 237 215Q226 204 238 190L253 172Q267 155 279 168Q288 178 277 190Z M286 184Q274 202 261 191Q250 182 259 168L274 151Q286 137 297 148Q309 158 298 171Z"
+            />
+            <path d="M55 316L79 248L205 288L196 320" fill="#315aff" />
+            <path
+              d="M55 316L74 261L200 301L196 320"
+              fill="url(#d)"
+              stroke="none"
+            />
+            <path
+              d="M75 266L198 305M89 48L73 30M109 41L104 14M70 62L48 56"
+              fill="none"
+            />
+          </g>
+        </svg>
+      </aside>
+      <section
+        class="panel"
+        id="panel"
+        tabindex="-1"
+        style="outline: 0"
+      ></section>
+    </main>
+  </div>
+  <dialog id="modal"></dialog>
+  <script src="app.js"></script>
+</html>
