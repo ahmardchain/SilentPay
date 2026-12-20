@@ -4,7 +4,7 @@
 
 A Deaf customer and a point-of-sale (POS) agent can share one phone to agree on a withdrawal fee and ask what happened when cash doesn’t arrive.
 
-**[Open SilentPay](https://silentpay-silk.vercel.app/)** · **[Watch the 92-second demo](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4)** · [Try it in 60 seconds](#try-it-in-60-seconds) · [Evidence](#evidence-from-nigeria)
+**[Open SilentPay](https://silentpay-silk.vercel.app/)** · **[Watch the 92-second demo](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4)** · [Try it in 60 seconds](#try-it-in-60-seconds) · [Evidence](#evidence-from-nigeria) · [Judging criteria](#zura-hack-judging-criteria)
 
 The demo has English narration and on-screen captions. [Download the video](https://raw.githubusercontent.com/ahmardchain/SilentPay/main/dist/demo/SilentPay-v2-demo.mp4) or [get the subtitles](dist/demo/SilentPay-v2.srt).
 
@@ -82,16 +82,26 @@ SilentPay gives each person a turn. The customer chooses the cash amount. The ag
 
 The conversation keeps the agreed numbers visible as the phone changes hands. It also separates **what the customer saw** from **what the agent reported**. A debit alert and a declined terminal response can both appear in the same account of an incident without the app claiming to know which bank record is final.
 
-## Zura Hack alignment
+## Why SilentPay fits Social Impact
 
-[Beta Edition](https://zura.com.ng/hackathon/beta-edition) · Social Impact · Four equally weighted criteria
+At a Nigerian POS counter, the agent can hear a request read aloud. The Deaf customer still needs a way to understand the reply and challenge a fee before paying. SilentPay puts that decision in the customer’s hands. Both people can use the same phone without creating accounts, installing a second app or asking a bystander to interpret a financial conversation.
 
-| Criterion | Where to look |
-| --- | --- |
-| Impact · 25% | [Nigerian evidence](#evidence-from-nigeria) and the [validation plan](#whats-next) |
-| Execution · 25% | [Live walkthrough](#try-it-in-60-seconds), incident note and [browser tests](#testing-and-verification) |
-| Design · 25% | [Six screens](#screenshots), role changes and optional read-aloud |
-| Pitch · 25% | [Captioned video](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4) showing the problem, fee negotiation and a failed withdrawal scenario |
+## Zura Hack judging criteria
+
+[Zura Hack Beta Edition](https://zura.com.ng/hackathon/beta-edition) gives each criterion 25% of the score.
+
+| Criterion | How SilentPay addresses it | What judges can check |
+| --- | --- | --- |
+| **Impact · 25%** | Customers can question a fee, explain a debit without cash and ask for a receipt in writing. | Read the [Nigerian accounts and reporting](#evidence-from-nigeria). The [validation plan](#whats-next) explains how we’ll test whether both people understand the outcome. |
+| **Execution · 25%** | The app recalculates the total after a counteroffer and works offline after setup. Chromium tests passed at four screen sizes. | [Try the withdrawal](#try-it-in-60-seconds) and [reproduce the tests](#testing-and-verification). |
+| **Design · 25%** | The screen turns 180° for the person across the counter. The agent can compare the original fee and counteroffer on one screen. Every incident prompt works without sound. | [See the six screens](#screenshots) or try **Flip** on your phone. |
+| **Pitch · 25%** | One withdrawal shows why a spoken reply can leave a customer unsure of the fee or payment status, and how both people can respond. | [Watch the 92-second captioned demo](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4) and review [what comes next](#whats-next). |
+
+## Why SilentPay deserves to win
+
+**Try the demo with the sound off.** Request ₦10,000, have the agent quote ₦300, then offer ₦200. When the agent accepts, both people can see exactly why the total is ₦10,200.
+
+Now imagine the account was debited but no cash arrived. The customer can ask for a terminal check, read the agent’s reply and request a declined receipt. SilentPay keeps the agent’s report separate from bank verification. That distinction matters when someone is deciding whether to pay again.
 
 ## Testing and verification
 
