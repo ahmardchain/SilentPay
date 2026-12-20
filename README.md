@@ -88,7 +88,7 @@ The conversation keeps the agreed numbers visible as the phone changes hands. It
 
 | Criterion | Where to look |
 | --- | --- |
-| Impact · 25% | [Nigerian evidence](#evidence-from-nigeria) and the [validation plan](#next-steps) |
+| Impact · 25% | [Nigerian evidence](#evidence-from-nigeria) and the [validation plan](#whats-next) |
 | Execution · 25% | [Live walkthrough](#try-it-in-60-seconds), incident note and [browser tests](#testing-and-verification) |
 | Design · 25% | [Six screens](#screenshots), role changes and optional read-aloud |
 | Pitch · 25% | [Captioned video](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4) showing the problem, fee negotiation and a failed withdrawal scenario |
@@ -115,9 +115,11 @@ Never enter a PIN, card number or bank credentials. Both people can see the scre
 
 SilentPay handles whole-naira cash withdrawals in English. It cannot move money, verify a transfer, issue a receipt or file a dispute. Agent replies are self-reported. Check the actual terminal or bank record before acting on a payment.
 
-## Next steps
+## What's next
 
-Test the same withdrawal and incident with Deaf Nigerians and POS agents using their preferred communication method and SilentPay. Compare whether both people agree on the total, correctly understand the reported status and know what to do next. Use their feedback to revise the wording and prioritise locally reviewed language options.
+1. **Test with Deaf Nigerians and POS agents.** Ask pairs to negotiate a withdrawal fee and handle a debit without cash using both SilentPay and their preferred way of communicating. Check whether both people agree on the total, understand what the agent reported and know what to do next.
+2. **Add Hausa, Yoruba and Igbo.** Work with Deaf users and local speakers to review the prompts, especially words for pending payments, declined transactions and receipts.
+3. **Expand beyond withdrawals.** Ask participants which other everyday financial conversations are hardest to follow. Use their feedback to choose the next interaction to build and test.
 
 ## Run locally
 
