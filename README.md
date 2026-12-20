@@ -2,7 +2,15 @@
 
 [Open the live demo](https://silentpay-silk.vercel.app/) · No account required
 
-A visual conversation for a Deaf customer and a POS agent sharing one phone at a Nigerian cash counter. Both people can see the exact cash amount, negotiate the fee and explain a payment delay in writing.
+## The main problem
+
+**A Deaf customer can use text-to-speech to ask for cash. But when a POS agent answers out loud, how does the customer know what the agent said?**
+
+At a Nigerian POS counter, that reply might be “The fee is ₦300” or “The terminal says pending.” If the customer misses it, they may struggle to agree on the total before paying or find out why their account was debited but they received no cash. Live transcription can help, but noise and language switching can make it unreliable. [See the evidence and its limits below](#problems-and-evidence).
+
+## How SilentPay helps
+
+Both people can ask and answer in writing on one phone. The agent enters the fee, the customer accepts or counters, and both see the total. If cash doesn't arrive, the customer can ask the agent to check the terminal and show the response on screen. SilentPay displays the agent’s report. It cannot verify a bank transaction.
 
 ## Try it in one minute
 
