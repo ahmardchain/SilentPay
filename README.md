@@ -1,5 +1,7 @@
 # SilentPay
 
+[Open the live demo](https://silentpay-silk.vercel.app/) · No account required
+
 A visual conversation for a Deaf customer and a POS agent sharing one phone at a Nigerian cash counter. Both people can see the exact cash amount, negotiate the fee and explain a payment delay in writing.
 
 ## Try it in one minute
@@ -10,6 +12,30 @@ No account, real money or banking details needed. Play both roles.
 2. As the agent choose ₦300 and show the customer. Suggest ₦200 instead. Accept that offer as the agent. Check that the total is ₦10,200.
 3. Skip making any actual payment for this demo. Ask for status, choose **Still processing**, then **I was debited**. Try typing a reply.
 4. Return the phone and check again. Simulate receipt on the agent screen and count the cash on the customer screen. Start a new withdrawal to clear the session.
+
+## Problems and evidence
+
+### 1. Speech can be hard to follow at a noisy counter
+
+Deaf Nigerians interviewed by the [Foundation for Investigative Journalism, April 2026](https://fij.ng/article/digital-tools-open-doors-of-inclusion-for-nigerias-deaf-community-but-struggle-with-local-languages/) described using transcription successfully, but also losing information when people switch languages, speak over one another or talk in noisy markets. A [Deaf customer's account of a First Bank visit](https://inclusivenews.com.ng/disability-friendly-bank-brand-cso-puts-first-bank-spotlight/) describes how much a complicated conversation depended on staff taking time to communicate in writing.
+
+SilentPay shows the requested cash, fee and total together. Both people can use the visual prompts, negotiate a different fee or type a message. Read-aloud is optional.
+
+### 2. A debit alert and a failed withdrawal can happen together
+
+[New Telegraph, October 2026](https://newtelegraphng.com/debited-no-cash-nigerians-battle-failed-pos-transactions-delayed-refunds/) reported Nigerian customers being debited without receiving cash. In that moment the two people may be looking at different information.
+
+Choose **Withdrawal problem? → Debited but no cash**. The customer can ask the agent to check the terminal. The agent can report Approved, Declined, Pending or Unknown. SilentPay labels the reply as unverified.
+
+### 3. The customer may need a receipt only the agent can provide
+
+[Moniepoint's guidance for its cardholders](https://support.moniepoint.com/topics/moniepoint-cards-223/i-was-debited-at-a-pos-but-the-transaction-failed-what-do-i-do-554) explains that the declined receipt comes from the merchant's terminal or app. The customer cannot retrieve it from their own Moniepoint app.
+
+When the agent selects **Declined**, SilentPay gives the customer a ready-to-show request for that receipt. The optional personal note records what each person reported. It cannot replace a terminal receipt or open a bank dispute. Other providers may have different procedures.
+
+### What still needs testing
+
+These sources document communication barriers and withdrawal problems separately. They do not establish how often Deaf customers face these issues at POS counters or whether they prefer SilentPay. Our next test is to compare the same simulated withdrawal with each participant's usual method. Can both people identify the final fee, explain the terminal status and request the right document without help? Would they feel comfortable sharing a phone?
 
 ## Run locally
 
