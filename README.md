@@ -1,3 +1,5 @@
+<img src="dist/icon.svg" alt="SilentPay logo" width="80" height="80" align="right">
+
 # SilentPay
 
 **A conversation goes both ways.**
