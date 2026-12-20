@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:06,240
+At a Nigerian POS counter, a Deaf customer can use text-to-speech to ask for cash.
+
+2
+00:00:06,240 --> 00:00:11,360
+But if the agent answers out loud, the customer may miss the fee or the payment status.
+
+3
+00:00:11,360 --> 00:00:16,480
+Imagine your account was debited. You got no cash. What did the agent say?
+
+4
+00:00:16,480 --> 00:00:21,280
+With SilentPay, both people can ask and answer in writing on one phone.
+
+5
+00:00:21,280 --> 00:00:23,760
+I need ₦10,000 in cash.
+
+6
+00:00:23,760 --> 00:00:25,560
+I tap Show agent.
+
+7
+00:00:25,560 --> 00:00:28,040
+I can flip the screen across the counter.
+
+8
+00:00:28,040 --> 00:00:31,160
+The agent asks for a ₦300 fee.
+
+9
+00:00:31,160 --> 00:00:33,840
+I see exactly what I would pay.
+
+10
+00:00:33,840 --> 00:00:36,440
+I suggest ₦200 instead.
+
+11
+00:00:36,440 --> 00:00:39,800
+The agent sees both fees and accepts my offer.
+
+12
+00:00:39,800 --> 00:00:43,080
+We agree on ₦10,200 in total.
+
+13
+00:00:43,080 --> 00:00:46,280
+Payment happens separately, on the actual terminal.
+
+14
+00:00:46,280 --> 00:00:48,600
+Now imagine the payment stalls.
+
+15
+00:00:48,600 --> 00:00:51,160
+The agent says it’s still processing.
+
+16
+00:00:51,160 --> 00:00:54,360
+My bank shows a debit, but I have no cash.
+
+17
+00:00:54,360 --> 00:00:57,480
+One tap asks the agent to check the terminal.
+
+18
+00:00:57,480 --> 00:01:00,560
+I can show this message or have it read aloud.
+
+19
+00:01:00,560 --> 00:01:03,720
+The agent checks the terminal and selects the result.
+
+20
+00:01:03,720 --> 00:01:06,640
+In this example, the payment was declined.
+
+21
+00:01:06,640 --> 00:01:09,880
+SilentPay helps me ask for the declined receipt.
+
+22
+00:01:09,880 --> 00:01:12,360
+The agent says they’ve provided it.
+
+23
+00:01:12,360 --> 00:01:15,320
+I can save both sides of the conversation.
+
+24
+00:01:15,320 --> 00:01:18,560
+This is a personal note. It doesn’t prove payment.
+
+25
+00:01:18,560 --> 00:01:22,280
+After the first load, these visual cards work offline.
+
+26
+00:01:22,280 --> 00:01:26,840
+Next, I’ll test the wording with Deaf users and POS agents.
+
+27
+00:01:26,840 --> 00:01:31,560
+Try SilentPay. No real transaction required.
+
