@@ -24,6 +24,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (
     request.method !== "GET" ||
+    new URL(request.url).pathname.startsWith(new URL("demo/", self.registration.scope).pathname) ||
     new URL(request.url).origin !== location.origin
   )
     return;

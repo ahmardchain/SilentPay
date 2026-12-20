@@ -1,76 +1,134 @@
 # SilentPay
 
-[Open the live demo](https://silentpay-silk.vercel.app/) · No account required
+**A conversation goes both ways.**
+
+A Deaf customer and a point-of-sale (POS) agent can share one phone to agree on a withdrawal fee and ask what happened when cash doesn’t arrive.
+
+**[Open SilentPay](https://silentpay-silk.vercel.app/)** · **[Watch the 92-second demo](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4)** · [Try it in 60 seconds](#try-it-in-60-seconds) · [Evidence](#evidence-from-nigeria)
+
+The demo has English narration and on-screen captions. [Download the video](https://raw.githubusercontent.com/ahmardchain/SilentPay/main/dist/demo/SilentPay-v2-demo.mp4) or [get the subtitles](dist/demo/SilentPay-v2.srt).
 
 ## The main problem
 
-**A Deaf customer can use text-to-speech to ask for cash. But when a POS agent answers out loud, how does the customer know what the agent said?**
+You need ₦10,000 in cash. You type the request into a text-to-speech app. The POS agent hears it and answers aloud.
 
-At a Nigerian POS counter, that reply might be “The fee is ₦300” or “The terminal says pending.” If the customer misses it, they may struggle to agree on the total before paying or find out why their account was debited but they received no cash. Live transcription can help, but noise and language switching can make it unreliable. [See the evidence and its limits below](#problems-and-evidence).
+**How do you know whether the agent said ₦200 or ₦300?**
 
-## How SilentPay helps
+Now imagine your bank sends a debit alert, but you’re still waiting for cash. You can show the alert. Only the agent can see what their terminal says. You need their answer in a form you can read, and a way to ask the next question.
 
-Both people can ask and answer in writing on one phone. The agent enters the fee, the customer accepts or counters, and both see the total. If cash doesn't arrive, the customer can ask the agent to check the terminal and show the response on screen. SilentPay displays the agent’s report. It cannot verify a bank transaction.
+## Evidence from Nigeria
 
-## Try it in one minute
+| What the source documents | What we designed around it |
+| --- | --- |
+| [Deaf Nigerians interviewed by FIJ](https://fij.ng/article/digital-tools-open-doors-of-inclusion-for-nigerias-deaf-community-but-struggle-with-local-languages/) describe how overlapping speech, market noise and language switching can disrupt transcription. | Both people can select a written response without a microphone. |
+| [A Deaf customer’s account of a bank visit](https://inclusivenews.com.ng/disability-friendly-bank-brand-cso-puts-first-bank-spotlight/) describes the importance of staff taking time to write back. | The agent gets a turn to reply on the same phone. |
+| [New Telegraph](https://newtelegraphng.com/debited-no-cash-nigerians-battle-failed-pos-transactions-delayed-refunds/) reports cases of customers being debited without receiving cash. | The customer can open an incident directly, even if the withdrawal began outside SilentPay. |
+| [Moniepoint’s cardholder guidance](https://support.moniepoint.com/topics/moniepoint-cards-223/i-was-debited-at-a-pos-but-the-transaction-failed-what-do-i-do-554) explains where to obtain a declined receipt. | When the agent reports a decline, the customer can request that receipt. Procedures vary by provider. |
 
-No account, real money or banking details needed. Play both roles.
+These sources document communication barriers and withdrawal problems separately. We have yet to measure how often they overlap at POS counters or test SilentPay with Deaf customers and agents.
 
-1. Choose ₦10,000 and tap **Show agent**. On a touch phone, read from the opposite side of the table. Use Flip or disable auto-rotation in Help if you are alone.
-2. As the agent choose ₦300 and show the customer. Suggest ₦200 instead. Accept that offer as the agent. Check that the total is ₦10,200.
-3. Skip making any actual payment for this demo. Ask for status, choose **Still processing**, then **I was debited**. Try typing a reply.
-4. Return the phone and check again. Simulate receipt on the agent screen and count the cash on the customer screen. Start a new withdrawal to clear the session.
+## Why existing tools can fall short
 
-## Problems and evidence
+Text-to-speech can voice a request. Live transcription can capture a spoken reply when conditions allow. A notes app can handle both sides in writing, but each person has to compose the next message and keep track of the numbers.
 
-### 1. Speech can be hard to follow at a noisy counter
+## One shared screen
 
-Deaf Nigerians interviewed by the [Foundation for Investigative Journalism, April 2026](https://fij.ng/article/digital-tools-open-doors-of-inclusion-for-nigerias-deaf-community-but-struggle-with-local-languages/) described using transcription successfully, but also losing information when people switch languages, speak over one another or talk in noisy markets. A [Deaf customer's account of a First Bank visit](https://inclusivenews.com.ng/disability-friendly-bank-brand-cso-puts-first-bank-spotlight/) describes how much a complicated conversation depended on staff taking time to communicate in writing.
+SilentPay gives each person a turn. The customer chooses the cash amount. The agent enters the fee. Either person can suggest a change, and the app recalculates the total. If payment stalls, the same screen carries a question back to the agent.
 
-SilentPay shows the requested cash, fee and total together. Both people can use the visual prompts, negotiate a different fee or type a message. Read-aloud is optional.
+## Screenshots
 
-### 2. A debit alert and a failed withdrawal can happen together
+| 1 · Request cash | 2 · Review the fee | 3 · Make a counteroffer |
+| --- | --- | --- |
+| ![Customer requests ₦10,000](docs/screens/request.png) | ![Customer sees a ₦300 fee and ₦10,300 total](docs/screens/review.png) | ![Agent reviews a ₦200 counteroffer](docs/screens/counter.png) |
 
-[New Telegraph, October 2026](https://newtelegraphng.com/debited-no-cash-nigerians-battle-failed-pos-transactions-delayed-refunds/) reported Nigerian customers being debited without receiving cash. In that moment the two people may be looking at different information.
+| 4 · Agree on the total | 5 · Report a debit | 6 · Ask for a receipt |
+| --- | --- | --- |
+| ![The agreed total is ₦10,200](docs/screens/agreed.png) | ![Customer asks the agent to check the terminal after a debit without cash](docs/screens/issue.png) | ![Customer requests the declined receipt if available](docs/screens/receipt.png) |
 
-Choose **Withdrawal problem? → Debited but no cash**. The customer can ask the agent to check the terminal. The agent can report Approved, Declined, Pending or Unknown. SilentPay labels the reply as unverified.
+## Try it in 60 seconds
 
-### 3. The customer may need a receipt only the agent can provide
+[Open the app](https://silentpay-silk.vercel.app/) and play both roles. No account, bank details or payment needed. If you’re alone, turn off **Auto-rotate for agent** in Help or use **Flip**.
 
-[Moniepoint's guidance for its cardholders](https://support.moniepoint.com/topics/moniepoint-cards-223/i-was-debited-at-a-pos-but-the-transaction-failed-what-do-i-do-554) explains that the declined receipt comes from the merchant's terminal or app. The customer cannot retrieve it from their own Moniepoint app.
+1. **Customer** — Choose ₦10,000 and tap **Show agent**.
+2. **Agent** — Choose ₦300 and tap **Show customer**. Check that the total is ₦10,300.
+3. **Customer** — Tap **Suggest another fee**, choose ₦200 and tap **Show offer**.
+4. **Agent** — Tap **Accept offer**. The customer should now see **₦10,200**.
+5. **Simulate a delay** — Skip the real payment. Tap **Ask agent for status** and choose **Still processing**. Use **Message** to type a reply.
 
-When the agent selects **Declined**, SilentPay gives the customer a ready-to-show request for that receipt. The optional personal note records what each person reported. It cannot replace a terminal receipt or open a bank dispute. Other providers may have different procedures.
+## Three situations at the counter
 
-### What still needs testing
+| Situation | What to try |
+| --- | --- |
+| Routine withdrawal | Accept the fee, ask for status, then simulate the agent reporting receipt. Count the cash before marking the exchange complete. |
+| Fee negotiation | Follow the walkthrough above. The agent sees the original fee and the counteroffer together before deciding. |
+| Debited without cash | On the first screen, choose ₦10,000 → **Withdrawal problem?** → **Debited but no cash** → **Agent reply** → **Declined**. Ask for a declined receipt, record the reply and download a personal note. |
 
-These sources document communication barriers and withdrawal problems separately. They do not establish how often Deaf customers face these issues at POS counters or whether they prefer SilentPay. Our next test is to compare the same simulated withdrawal with each participant's usual method. Can both people identify the final fee, explain the terminal status and request the right document without help? Would they feel comfortable sharing a phone?
+## Accessibility decisions
+
+- **Across a counter** — Flip turns the screen 180°. Touch devices can rotate automatically when the speaker changes.
+- **Without audio** — All five incident prompts work visually. Optional read-aloud depends on the browser’s available voices.
+- **When the prompts don’t fit** — Either person can type a short message.
+- **With patchy connectivity** — After the first successful online load and service worker installation, the conversation works offline. The video requires a connection unless downloaded.
+
+## How it works
+
+| Component | Responsibility |
+| --- | --- |
+| [Interface](dist/index.html) | Responsive layout, controls and visual styles |
+| [Conversation logic](dist/app.js) | Tracks whose turn it is, calculates totals, shows incident prompts and generates a local text note |
+| [Service worker](dist/sw.js) and [manifest](dist/app.webmanifest) | Cache the app files and support home screen installation in compatible browsers |
+
+## What makes SilentPay different
+
+The conversation keeps the agreed numbers visible as the phone changes hands. It also separates **what the customer saw** from **what the agent reported**. A debit alert and a declined terminal response can both appear in the same account of an incident without the app claiming to know which bank record is final.
+
+## Zura Hack alignment
+
+[Beta Edition](https://zura.com.ng/hackathon/beta-edition) · Social Impact · Four equally weighted criteria
+
+| Criterion | Where to look |
+| --- | --- |
+| Impact · 25% | [Nigerian evidence](#evidence-from-nigeria) and the [validation plan](#next-steps) |
+| Execution · 25% | [Live walkthrough](#try-it-in-60-seconds), incident note and [browser tests](#testing-and-verification) |
+| Design · 25% | [Six screens](#screenshots), role changes and optional read-aloud |
+| Pitch · 25% | [Captioned video](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4) showing the problem, fee negotiation and a failed withdrawal scenario |
+
+## Testing and verification
+
+The [Playwright suite](test.py) passed in Chromium at 320 × 568, 390 × 844, 768 × 1024 and 1366 × 880. It checks input validation, screen rotation, fee changes, typed replies, cancellation, completion, offline reload, all five incident paths and the contents of a downloaded note.
+
+To reproduce from the repository root with Python installed, run
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python test.py
+```
+
+Pass the live URL to test the deployment with `python test.py https://silentpay-silk.vercel.app/`. These browser checks cover functionality. Usability with Deaf customers remains untested.
+
+## Privacy and safety
+
+Never enter a PIN, card number or bank credentials. Both people can see the screen. Avoid reading sensitive details aloud. Conversation data stays in page memory and clears on reload or when the session ends. A downloaded note remains on your device and records when the note was created.
+
+## Limitations
+
+SilentPay handles whole-naira cash withdrawals in English. It cannot move money, verify a transfer, issue a receipt or file a dispute. Agent replies are self-reported. Check the actual terminal or bank record before acting on a payment.
+
+## Next steps
+
+Test the same withdrawal and incident with Deaf Nigerians and POS agents using their preferred communication method and SilentPay. Compare whether both people agree on the total, correctly understand the reported status and know what to do next. Use their feedback to revise the wording and prioritise locally reviewed language options.
 
 ## Run locally
 
-Serve the static app with Python 3 from the repository root:
+```sh
+git clone https://github.com/ahmardchain/SilentPay.git
+cd SilentPay
+python -m http.server 8000 --directory dist
+```
 
-    python -m http.server 8000 --directory dist
+Open [localhost:8000](http://localhost:8000/). No build step, API keys or runtime dependencies are required beyond a static server.
 
-Open http://localhost:8000. For Vercel, select Other and serve the dist folder. No build, runtime libraries or keys are required. Load once online and wait for the service worker to install before testing offline. Install through a supported browser's home screen menu.
+---
 
-## Browser tests
-
-    python -m pip install playwright
-    python -m playwright install chromium
-    python test.py
-
-To test a deployed version, pass its HTTPS URL to test.py. The suite covers four screen sizes, validation, fee negotiation, manual messages, payment delays, completion, cancellation and offline reload.
-
-## Scope and limitations
-
-SilentPay supports cash withdrawals in whole naira. It never verifies bank activity or moves funds. Both parties enter their own reports. No screen is a receipt. Do not type PINs or bank details. The app keeps conversation data in page memory and caches static app files for offline use.
-
-Next step: test the handoff with Deaf customers and POS agents, then refine the wording and add locally reviewed language options.
-
-Built for Zura Hack Beta Edition, Social Impact. ChatGPT/Codex assisted with design, implementation and tests. Original inline artwork. UI references include Cardzilla's large-text communication approach and Apple's button guidance. Playwright and Chromium for testing, Prettier for formatting.
-
-## Try the incident flow
-
-Select ₦10,000 and tap **Withdrawal problem?** without starting a new payment. Pick **Debited but no cash**, show the card, and choose **Agent reply → Declined**. Ask for a declined receipt and record whether one was provided. Save a self-reported text note. The note does not initiate a dispute or confirm a payment. The recorded time is when you created the note. Files you save remain on your device.
-
-Read aloud uses your browser's speech synthesis and depends on available voices. Avoid reading sensitive information aloud. All five guided issue flows work visually without audio.
+Built by [Ahmard](https://github.com/ahmardchain) for Zura Hack Beta Edition. ChatGPT/Codex assisted with design, implementation and testing. The demo uses synthetic narration. UI references include Cardzilla’s large-text communication approach and Apple’s button guidance. Original inline artwork.
