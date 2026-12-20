@@ -97,12 +97,6 @@ At a Nigerian POS counter, the agent can hear a request read aloud. The Deaf cus
 | **Design · 25%** | The screen turns 180° for the person across the counter. The agent can compare the original fee and counteroffer on one screen. Every incident prompt works without sound. | [See the six screens](#screenshots) or try **Flip** on your phone. |
 | **Pitch · 25%** | One withdrawal shows why a spoken reply can leave a customer unsure of the fee or payment status, and how both people can respond. | [Watch the 92-second captioned demo](https://silentpay-silk.vercel.app/demo/SilentPay-v2-demo.mp4) and review [what comes next](#whats-next). |
 
-## Why SilentPay deserves to win
-
-**Try the demo with the sound off.** Request ₦10,000, have the agent quote ₦300, then offer ₦200. When the agent accepts, both people can see exactly why the total is ₦10,200.
-
-Now imagine the account was debited but no cash arrived. The customer can ask for a terminal check, read the agent’s reply and request a declined receipt. SilentPay keeps the agent’s report separate from bank verification. That distinction matters when someone is deciding whether to pay again.
-
 ## Testing and verification
 
 The [Playwright suite](test.py) passed in Chromium at 320 × 568, 390 × 844, 768 × 1024 and 1366 × 880. It checks input validation, screen rotation, fee changes, typed replies, cancellation, completion, offline reload, all five incident paths and the contents of a downloaded note.
